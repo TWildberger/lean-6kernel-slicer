@@ -1,0 +1,148 @@
+{
+  "toolkit": "lean-6kernel-slicer",
+  "version": "0.1.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_audit_axioms_used": [],
+  "pinned_checker_revisions": {
+    "lean_default_kernel": {
+      "implementation": "Lean 4 C++ kernel",
+      "pinned_toolchain": "leanprover/lean4:v4.36.0",
+      "notes": "Reference C++ kernel (`lean --stdin` / `lake build`)."
+    },
+    "leanchecker_fresh": {
+      "implementation": "leanchecker --fresh",
+      "pinned_toolchain": "leanprover/lean4:v4.36.0",
+      "notes": "Fresh environment replay from `.olean` files."
+    },
+    "leanchecker_paranoid": {
+      "implementation": "lake comparator --paranoid (leanchecker)",
+      "pinned_toolchain": "palomar-standard-v1 / lean4:v4.36.0",
+      "notes": "Isolated bubblewrap specification-boundary comparator."
+    },
+    "lean4lean": {
+      "implementation": "digama0/lean4lean (Lean-in-Lean typechecker)",
+      "pinned_toolchain": "Lean Kernel Arena / v4.36.0 bundle",
+      "notes": "Self-hosted Lean 4 kernel translation."
+    },
+    "nanoda_bin": {
+      "implementation": "ammkrn/nanoda_lib (Rust kernel)",
+      "pinned_toolchain": "Lean Kernel Arena / v4.36.0 bundle",
+      "notes": "Independent multi-threaded Rust typechecker."
+    },
+    "con_leche": {
+      "implementation": "con-leche independent kernel",
+      "pinned_toolchain": "Lean Kernel Arena / v4.36.0 bundle",
+      "notes": "Strict independent export-format checker."
+    },
+    "con_ron": {
+      "implementation": "con-ron hash-consed Rust checker",
+      "arena_sep_2026_rev": "39de395",
+      "arena_nov_2026_rev": "88739d4",
+      "notes": "Hash-consed Rust term table; re-pin exact checker revision (`39de395` vs. `88739d4`, 2026-11-30) whenever calibrating WHNF cache-pressure heuristics."
+    }
+  },
+  "erdos76_zhex_25_shard_sample": {
+    "files_audited": 25,
+    "zrn_literals_verified": 4791,
+    "zhex_blocks_verified": 282,
+    "total_decoded_nats": 705463,
+    "total_raw_hex_bytes": 42898788,
+    "total_zhex_bytes": 14132368,
+    "byte_savings_pct": 67.06,
+    "compression_ratio_zhex_over_raw": 0.3294
+  },
+  "erdos76_full_340_shard_slicing_profile": {
+    "total_lvl_shard_files": 330,
+    "sliced_shard_files": 91,
+    "unsliced_shard_files": 239,
+    "monolithic_block_decls": 2802,
+    "stateless_slice_decls": 939,
+    "reconstructed_pre_slice_max_word_count": 13325,
+    "post_slice_max_word_count": 1050,
+    "reconstructed_pre_slice_sum_words_sq": 5784831465,
+    "post_slice_sum_words_sq": 3463810723,
+    "word_sq_risk_reduction_factor": 1.67,
+    "heuristic_disclaimer": "sum(u_w^2) is reported strictly as a quadratic WHNF cache-pressure risk heuristic; always benchmark wall time and RSS against pinned checker revisions (e.g. con-ron 88739d4)."
+  },
+  "synthetic_stress_dags": {
+    "deep_chain_64": {
+      "num_declarations": 64,
+      "num_edges": 63,
+      "max_out_degree": 1,
+      "mean_out_degree": 0.9844,
+      "max_in_degree": 1,
+      "dag_depth": 64,
+      "total_uw": 1600,
+      "max_uw": 25,
+      "sum_uw_sq_risk_heuristic": 40000,
+      "num_outliers_above_cap": 0,
+      "cap_uw": 220
+    },
+    "high_fanout_128": {
+      "num_declarations": 129,
+      "num_edges": 128,
+      "max_out_degree": 128,
+      "mean_out_degree": 0.9922,
+      "max_in_degree": 1,
+      "dag_depth": 2,
+      "total_uw": 1930,
+      "max_uw": 15,
+      "sum_uw_sq_risk_heuristic": 28900,
+      "num_outliers_above_cap": 0,
+      "cap_uw": 220
+    },
+    "shared_diamond_20x4": {
+      "num_declarations": 80,
+      "num_edges": 304,
+      "max_out_degree": 4,
+      "mean_out_degree": 3.8,
+      "max_in_degree": 4,
+      "dag_depth": 20,
+      "total_uw": 2400,
+      "max_uw": 30,
+      "sum_uw_sq_risk_heuristic": 72000,
+      "num_outliers_above_cap": 0,
+      "cap_uw": 220
+    },
+    "adversarial_uw_spike_pre_slice": {
+      "num_declarations": 89,
+      "num_edges": 88,
+      "max_out_degree": 88,
+      "mean_out_degree": 0.9888,
+      "max_in_degree": 1,
+      "dag_depth": 2,
+      "total_uw": 19205,
+      "max_uw": 1600,
+      "sum_uw_sq_risk_heuristic": 20992025,
+      "num_outliers_above_cap": 8,
+      "cap_uw": 220
+    },
+    "adversarial_uw_spike_post_slice": {
+      "num_declarations": 145,
+      "num_edges": 0,
+      "max_out_degree": 0,
+      "mean_out_degree": 0.0,
+      "max_in_degree": 0,
+      "dag_depth": 1,
+      "total_uw": 19205,
+      "max_uw": 220,
+      "sum_uw_sq_risk_heuristic": 3251225,
+      "num_outliers_above_cap": 0,
+      "cap_uw": 220
+    }
+  },
+  "lean_build_artifact_bytes": {
+    "Audit.ilean": 9087,
+    "Audit.olean": 39096,
+    "Lean6KernelSlicer/StatelessSlice.ilean": 19968,
+    "Lean6KernelSlicer/StatelessSlice.olean": 335888,
+    "Lean6KernelSlicer/ZHex.ilean": 19061,
+    "Lean6KernelSlicer/ZHex.olean": 351248,
+    "Lean6KernelSlicer.ilean": 187,
+    "Lean6KernelSlicer.olean": 1384
+  },
+  "python_profiler_runtime": {
+    "wall_time_seconds": 19.1992,
+    "peak_rss_mb": 46.08
+  }
+}

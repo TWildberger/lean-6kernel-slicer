@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  slicer-and-kernel-replay:
+    name: Build Lean 4.36.0 ZHex & stateless slicer, fresh leanchecker replay, and pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Python ZHex, DAG profiler, and stateless slicer tests
+        run: |
+          pip install pytest
+          pytest tests/ -q
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Build Lean6KernelSlicer and verify fresh kernel replay
+        run: |
+          lake build
+          lake env leanchecker --fresh Audit

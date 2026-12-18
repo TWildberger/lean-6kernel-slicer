@@ -1,0 +1,14 @@
+name = "Lean6KernelSlicer"
+version = "0.1.0"
+defaultTargets = ["Lean6KernelSlicer", "Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Lean6KernelSlicer"
+roots = ["Lean6KernelSlicer"]
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit"]
